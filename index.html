@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Sistema de gestión de roles del Laboratorio Clínico HSJD">
+  <meta name="theme-color" content="#93c5fd">
+  <!-- iOS Add to Home Screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Roles HSJD">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Roles Laboratorio Clínico HSJD</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>svg.icon{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.125em}</style>
+</head>
+<body>
+  <!-- Símbolos SVG estilo Lucide (inline para PWA offline) -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden">
+    <symbol id="i-clipboard-list" viewBox="0 0 24 24">
+      <rect x="6" y="4" width="12" height="16" rx="2"/>
+      <path d="M9 4h6"/>
+      <path d="M9 9h6M9 13h6M9 17h6"/>
+      <path d="M8 9h.01M8 13h.01M8 17h.01"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24">
+      <path d="M6 9V2h12v7"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8" rx="2"/>
+      <path d="M18 8H6"/>
+    </symbol>
+    <symbol id="i-rotate-ccw" viewBox="0 0 24 24">
+      <path d="M3 2v6h6"/>
+      <path d="M3.51 15a8 8 0 1 0 2-9.45"/>
+    </symbol>
+    <symbol id="i-trash2" viewBox="0 0 24 24">
+      <polyline points="3 6 5 6 21 6"/>
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+      <path d="M10 11v6M14 11v6"/>
+      <rect x="9" y="2" width="6" height="4" rx="1"/>
+    </symbol>
+    <symbol id="i-app-window" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <path d="M3 8h18"/>
+      <circle cx="7" cy="6" r="1"/>
+      <circle cx="10" cy="6" r="1"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M21 21l-4.3-4.3"/>
+    </symbol>
+  </svg>
+
+  <div id="app">
+    <header>
+      <div class="header-title-wrapper">
+        <h1><svg class="icon"><use href="#i-clipboard-list"/></svg> Sistema de Gestión de Roles</h1>
+        <button id="btn-install" class="btn btn-install" style="display:none;" title="Instalar como aplicación">
+          <svg class="icon"><use href="#i-app-window"/></svg> <span class="hide-sm">Instalar</span>
+        </button>
+      </div>
+      <div class="controls">
+        <div class="date-selector">
+          <label>Año:
+            <select id="year">
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025" selected>2025</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </label>
+          <label>Mes:
+            <select id="month">
+              <option value="1">Enero</option>
+              <option value="2">Febrero</option>
+              <option value="3">Marzo</option>
+              <option value="4">Abril</option>
+              <option value="5">Mayo</option>
+              <option value="6">Junio</option>
+              <option value="7">Julio</option>
+              <option value="8">Agosto</option>
+              <option value="9">Septiembre</option>
+              <option value="10">Octubre</option>
+              <option value="11" selected>Noviembre</option>
+              <option value="12">Diciembre</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="btn-autogen" class="btn btn-success" title="Auto-generar rol del mes según rotación">
+            <svg class="icon"><use href="#i-rotate-ccw"/></svg> <span>Auto-Generar</span>
+          </button>
+          <button id="btn-clear" class="btn btn-danger">
+            <svg class="icon"><use href="#i-trash2"/></svg> <span>Limpiar</span>
+          </button>
+          <button id="btn-export" class="btn btn-primary">
+            <svg class="icon"><use href="#i-printer"/></svg> <span>Exportar PDF</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2><svg class="icon"><use href="#i-users"/></svg> Empleados Disponibles</h2>
+          <div class="search-wrap">
+            <svg class="icon search-icon"><use href="#i-search"/></svg>
+            <input type="text" id="search" placeholder="Buscar empleado..." autocomplete="off">
+          </div>
+        </div>
+        <div id="people-list" class="people-list"></div>
+      </aside>
+      <main class="content">
+        <div id="board" class="board"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="print-view" class="print-only">
+    <div class="print-header">
+      <h1>Asignación de Roles</h1>
+      <h2 id="print-meta"></h2>
+    </div>
+    <div id="print-grid" class="print-grid"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="empleados_info.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Registro de Service Worker (HTTPS o localhost)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+
+    // Botón "Instalar" (Android/desktop Chrome) y fallback instruccional para iOS
+    let deferredPrompt;
+    const btnInstall = document.getElementById('btn-install');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstall.style.display = 'inline-flex';
+    });
+
+    btnInstall?.addEventListener('click', async () => {
+      if (!deferredPrompt) {
+        // iOS: mostrar hint de "Agregar a pantalla de inicio"
+        alert('En iPhone/iPad: compartír → Agregar a la pantalla de inicio.');
+        return;
+      }
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (choice.outcome !== 'accepted') {
+        console.log('Instalación rechazada');
+      }
+    });
+
+    // Borrar caché al mantener pulsado (debug)
+    btnInstall?.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      if (confirm('¿Limpiar caché de la app?')) {
+        if (navigator.serviceWorker?.controller) {
+          const channel = new MessageChannel();
+          channel.port1.onmessage = (msg) => console.log('Cache cleared', msg.data);
+          navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_CACHE' }, [channel.port2]);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
